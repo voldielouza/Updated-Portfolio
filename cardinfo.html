@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="styles.css">
+    <title>Case Study | StagePass (Ticketmaster Redesign)</title>
+</head>
+<body>
+    <nav>
+        <ul>
+            <li class="nav-link"><a href="index.html">Home</a></li>
+            <li class="nav-link"><a href="index.html#about">About</a></li>
+            <li class="nav-link"><a href="contact.html">Contact</a></li>
+            <li class="nav-link" id="active"><a href="projects.html">Projects</a></li>
+        </ul>
+    </nav>
+
+    <main class="case-study-bento">
+        <!-- Hero & Project Metadata -->
+        <header class="cs-hero-card">
+            <span class="cs-badge">UX Research &amp; UI Redesign Case Study</span>
+            <h1>StagePass: Redesigning the Live Event Ticket-Buying Experience</h1>
+            <p>
+                Reimagining Ticketmaster's browsing, seat selection, and checkout flow to reduce visual
+                clutter, clarify ticket availability, and give users relevant information.
+            </p>
+
+            <div class="cs-meta-grid">
+                <div class="cs-meta-item">
+                    <span>Role</span>
+                    <strong>UX Researcher &amp; Designer</strong>
+                </div>
+                <div class="cs-meta-item">
+                    <span>Team</span>
+                    <strong>Christian K., Jackson C., Voldie L., Bailey B.</strong>
+                </div>
+                <div class="cs-meta-item">
+                    <span>Timeline</span>
+                    <strong>Fall 2026 Capstone</strong>
+                </div>
+                <div class="cs-meta-item">
+                    <span>Tools</span>
+                    <strong>Paper Sketches, Figma, Usability Testing</strong>
+                </div>
+            </div>
+
+            <div class="web-btn">
+                <a href="https://itis-4390.netlify.app/">Final Deployed StagePass Website</a>
+            </div>
+        </header>
+        <div class="carousel" data-carousel>
+            <div class="carousel-track">
+                <!-- 1. The Problem -->
+                <section class="cs-bento-card cs-slide" id="problem">
+                    <h2>The Problem: Heuristic Evaluation &amp; Audit</h2>
+                    <p>
+                        Buying event tickets online often feels stressful and overwhelming. Auditing
+                        Ticketmaster's core flows revealed five usability issues across the experience:
+                    </p>
+
+                    <ul>
+                        <li><strong>Overcrowded Ticket Selection (Heuristic #8):</strong> Repeated event details, hundreds of unfiltered listings, VIP upsells, and promotional banners compete for attention at once.</li>
+                        <li><strong>Unclear Ticket Availability (Heuristic #1):</strong> Selecting a sold-out floor section defaults to expensive VIP packages without explaining that standard admission is unavailable.</li>
+                        <li><strong>Unexplained Seat Map Colors (Heuristic #6):</strong> Blue, light blue, gray, and pink map sections lack a persistent legend, forcing users to guess what shades mean.</li>
+                        <li><strong>High-Pressure Checkout Timer (Heuristic #3):</strong> An immediate countdown rushes buyers who need time to verify seats or coordinate with others.</li>
+                        <li><strong>Intrusive Floating Feedback Button (Heuristic #8):</strong> A fixed feedback widget floats awkwardly near the bottom-right corner across screens instead of sitting cleanly in navigation or footer areas.</li>
+                    </ul>
+
+                    <figure class="cs-media-frame">
+                        <img src="https://i.pinimg.com/736x/ae/97/e1/ae97e1c38e6e3c8af6ba9690e8c77e48.jpg" alt="Annotated screenshots of Ticketmaster heuristic evaluation">
+                        <figcaption class="cs-caption">
+                            Heuristic audit highlighting seat map clutter, unclear availability status, and timer pressure.
+                        </figcaption>
+                    </figure>
+                </section>
+
+                <!-- 2. Process & Initial Concepts -->
+                <section class="cs-bento-card cs-slide" id="process">
+                    <h2>Process &amp; Initial Design Concepts</h2>
+                    <p>
+                        We translated our heuristic findings into actionable design goals and explored early layout designs
+                        through paper sketching before building digital wireframes:
+                    </p>
+
+                    <ul>
+                        <li><strong>Map Legend:</strong> Playing with different ways we can move and expand the legend. </li>
+                        <li><strong>Explicit Sold-Out &amp; Resale Cues:</strong> Separated standard tickets from resale options and kept sold-out tiers visible with clear status labels.</li>
+                        <li><strong>Checkout Timer Extension:</strong> Added controls to extend the checkout countdown so buyers feel less rushed when reviewing high-cost tickets.</li>
+                        <li><strong>Intentional Feedback Placement:</strong> Removed the floating button and moved feedback into structured navigation location.</li>
+                    </ul>
+
+                    <div class="cs-compare-grid">
+                        <figure class="cs-compare-box">
+                            <img src="https://i.pinimg.com/736x/98/90/1f/98901fdd4f9e5ab4c84c2089feed4e92.jpg" alt="Low-fidelity paper sketches of homepage, seat map, and checkout">
+                            <figcaption class="cs-caption">
+                                <strong>Early Sketches:</strong> Exploring naviagation placement, legend design, and timer controls.
+                            </figcaption>
+                        </figure>
+                        <figure class="cs-compare-box">
+                            <img src="https://i.pinimg.com/736x/2d/be/44/2dbe448ae1152f17b94ff81b9f39820e.jpg" alt="Mid-fidelity desktop and mobile wireframes">
+                            <figcaption class="cs-caption">
+                                <strong>Mid-Fi Wireframes:</strong> Structured desktop and mobile flows for ticket selection, feedback, and checkout.
+                            </figcaption>
+                        </figure>
+                    </div>
+                </section>
+
+                <!-- 3. Testing & Iterations -->
+                <section class="cs-bento-card cs-slide" id="testing">
+                    <h2>Testing &amp; Iterative Revisions</h2>
+                    <p>
+                        We tested across three stages—paper prototypes, mid-fidelity wireframes, and our high-fidelity
+                        StagePass prototype—refining the design after each round:
+                    </p>
+
+                    <details class="cs-accordion">
+                        <summary>Round 1: Paper Prototype Testing (5 Participants)</summary>
+                        <p>
+                            All five participants struggled to distinguish between two similar shades of blue on the seat
+                            map, some paused on the timer confirmation step (up to 20 seconds), and feedback options felt
+                            ambiguous. We replaced the second blue with a distinct color, color-coded confirmation actions,
+                            and split feedback into clear categories with a comment box.
+                        </p>
+                    </details>
+
+                    <details class="cs-accordion">
+                        <summary>Round 2: Wireframe Think-Aloud Testing (4 Participants)</summary>
+                        <p>
+                            Testers needed clearer event labels on the home screen to find ticket flows quickly, larger
+                            timer extension controls, and consistent Dark Mode placement across screens. We added clearer
+                            event labels/paths, enlarged the timer controls, and standardized the theme toggle in the header.
+                        </p>
+                    </details>
+
+                    <details class="cs-accordion">
+                        <summary>Round 3: High-Fidelity Prototype Testing (4 Participants)</summary>
+                        <p>
+                            Participants completed 19 of 20 tasks (95% completion rate) with zero misclicks and praised
+                            the purple palette and Dark Mode readability. The main friction was low contrast on search
+                            suggestion overlays (3 of 4 hesitated; P2 did not complete the search task), alongside
+                            requests for seat-view previews, ticket quantity selectors, and an add-to-cart option.
+                        </p>
+                    </details>
+
+                    <figure class="cs-media-frame">
+                        <img src="https://i.pinimg.com/736x/80/f7/56/80f75650ccc9c0b8ce2b9f549225e9df.jpg" alt="Wireframe revisions for homepage labels and checkout timer">
+                        <figcaption class="cs-caption">
+                            Key wireframe revisions improving event ticket discoverability and checkout timer visibility.
+                        </figcaption>
+                    </figure>
+                </section>
+
+                <!-- 4. Final Prototype -->
+                <section class="cs-bento-card cs-slide" id="final-proto">
+                    <h2>Final Prototype </h2>
+                    <p>
+                        The high-fidelity StagePass prototype brings together responsive desktop and mobile
+                        views with both Light and Dark modes, turning a crowded ticket-buying funnel into a clearer,
+                        more supportive experience:
+                    </p>
+
+                    <ul>
+                        <li><strong>Streamlined Discovery:</strong> Category filters, predictive search, and clear event cards help users reach artist and concert pages quickly.</li>
+                        <li><strong>Clearer Ticket &amp; Seat Context:</strong> Dedicated ticket types, availability indicators, and seat map legends reduce guesswork before checkout.</li>
+                        <li><strong>User-Controlled Checkout:</strong> Timer extension controls, step indicators, and form confirmation states lower purchase pressure.</li>
+                        <li><strong>Consistent Light &amp; Dark Themes:</strong> A top-bar toggle updates desktop and mobile layouts cleanly while maintaining readability.</li>
+                    </ul>
+
+                    <div class="cs-compare-grid">
+                        <figure class="cs-compare-box">
+                            <img src="https://i.pinimg.com/736x/7a/b7/3f/7ab73f85cc3fdc1c91b0e02acee17493.jpg" alt="StagePass mobile screens in light and dark mode">
+                            <figcaption class="cs-caption">
+                                <strong>Mobile Experience:</strong> Light and dark mode screens tailored for local events and quick browsing.
+                            </figcaption>
+                        </figure>
+                        <figure class="cs-compare-box">
+                            <img src="https://i.pinimg.com/736x/d3/c0/8e/d3c08ee3aba87a5c8ba643305d8a0098.jpg" alt="StagePass checkout and confirmation states">
+                            <figcaption class="cs-caption">
+                                <strong>Checkout &amp; Feedback:</strong> Clear purchase progression and status states across the flow.
+                            </figcaption>
+                        </figure>
+                    </div>
+                </section>
+
+                <section class="cs-bento-card cs-slide" id="final-product">
+                    <h2>Final Product</h2>
+                    <p>
+                        During our final design and coding process we used various small group demostrations to improve our responsive layout, search capabilities, forms and instant feedback, and accessibility features.
+                    </p>
+                    <p>
+                        After implementing changes that were inspired by feedback we receives from our peers, TA, and professor, we were able to deploy a fully operational website based on our initial designs issues. 
+                    </p>
+                    <h3>What I Learned</h3>
+                    <p>
+                        I learned how important user feedback really is when redesigning a website. 
+                        The data opens you up to problems and possibilites you would never be able to come up with on your own.
+                        I also learned how important perspective is when choosing who you are going to use for user feedback.
+                        Only working with people in your field can be benefitial, but often you will find simialr and issues and solutions because you trained to think similarly.
+                        Having someone who does not know anything about Website design can open your eyes to simplier ways of finding solutions. 
+                    </p>
+                    <div class="web-btn">
+                        <a href="https://itis-4390.netlify.app/">Final Deployed StagePass Website</a>
+                    </div>
+                </section>
+            </div>
+            <button type="button" class="cs-carousel-btn prev" aria-label="Previous section">‹</button>
+            <button type="button" class="cs-carousel-btn next" aria-label="Next section">›</button>
+            <div class="cs-carousel-dots" aria-label="Section navigation"></div>
+        </div>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 Voldie's Portfolio. All rights reserved.</p>
+    </footer>
+</body>
+</html>
